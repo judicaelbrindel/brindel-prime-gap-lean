@@ -1,0 +1,91 @@
+Brindel v4 — actual Lean compilation and certificate-rejection log
+Generated (UTC): 2026-11-24T16:36:19.407492+00:00
+Project: unchanged four-file Lean project supplied in the v4 archive.
+Execution directory: temporary reproduction project; dependency cache reused.
+No compiler or Mathlib binaries are bundled in the archive.
+This execution log documents a local run; it does not replace independent compilation.
+
+SHA-256 of supplied files:
+f0e78119ef5aa2cfcadcc4944470f57a05304fcc638b8f73c3af8179ba486b8b  Brindel.lean
+ae13aba685b54599ebdae46b466447a3f12c01e6a9fcb923d555d4eaea9433ff  lakefile.toml
+582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  lean-toolchain
+88fef36504d5d927596499ce1aadd9d727b386bb662dbd2d0bcdcaf0380034e4  lake-manifest.json
+
+$ lean --version
+Started (UTC): 2026-11-24T16:36:19.411009+00:00
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Exit status: 0
+Finished (UTC): 2026-11-24T16:36:21.998603+00:00
+
+$ lake --version
+Started (UTC): 2026-11-24T16:36:21.998663+00:00
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+Exit status: 0
+Finished (UTC): 2026-11-24T16:36:22.831580+00:00
+
+$ git -C /tmp/brindel-mathlib-4.36.0 rev-parse HEAD
+Started (UTC): 2026-11-24T16:36:22.831632+00:00
+fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Exit status: 0
+Finished (UTC): 2026-11-24T16:36:22.863088+00:00
+
+$ lake env lean Brindel.lean
+Started (UTC): 2026-11-24T16:36:22.863144+00:00
+'Brindel.gap_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.consecutive_signed_difference_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.gap_mod_six_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.gap_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.counterexample_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.intermediate_not_prime' depends on axioms: [propext, Quot.sound]
+'Brindel.exact_logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.counterexample_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.coefficientTwo_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status: 0
+Finished (UTC): 2026-11-24T16:37:38.956299+00:00
+Check: nine axiom reports; only propext, Classical.choice and Quot.sound; no warnings or errors.
+
+The reproduction project library build directory was removed before lake build; dependency caches were retained.
+
+$ lake build
+Started (UTC): 2026-11-24T16:37:38.969267+00:00
+ℹ [6616/6618] Built Brindel (48s)
+info: Brindel.lean:289:0: 'Brindel.gap_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:290:0: 'Brindel.consecutive_signed_difference_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:291:0: 'Brindel.gap_mod_six_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:292:0: 'Brindel.gap_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:293:0: 'Brindel.counterexample_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:294:0: 'Brindel.intermediate_not_prime' depends on axioms: [propext, Quot.sound]
+info: Brindel.lean:295:0: 'Brindel.exact_logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:296:0: 'Brindel.counterexample_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Brindel.lean:297:0: 'Brindel.coefficientTwo_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (6618 jobs).
+Exit status: 0
+Finished (UTC): 2026-11-24T16:38:36.481224+00:00
+
+Negative test: temporary copy RejectedCertificate.lean differs only by replacing the first intermediateDivisors entry, 2, with 0.
+Negative source SHA-256: 0847b5d4c76467c1f71b9342c3dd3df7aefff871f5160f5a24cf2f1762b066b8
+
+$ lake env lean RejectedCertificate.lean
+Started (UTC): 2026-11-24T16:38:36.515629+00:00
+RejectedCertificate.lean:223:2: error: Tactic `decide` proved that the proposition
+  ∀ (i : Fin 817),
+    let d := intermediateDivisors[↑i]!;
+    1 < d ∧ d < 339822101710119311 + ↑i + 1 ∧ (339822101710119311 + ↑i + 1) % d = 0
+is false
+'Brindel.gap_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.consecutive_signed_difference_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.gap_mod_six_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.gap_not_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.counterexample_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.intermediate_not_prime' depends on axioms: [propext, sorryAx, Quot.sound]
+'Brindel.exact_logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Brindel.counterexample_gap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Brindel.coefficientTwo_refuted' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Exit status: 1
+Finished (UTC): 2026-11-24T16:38:58.424798+00:00
+Check: deliberately invalid divisor certificate rejected as expected.
+The sorryAx entries in this NEGATIVE TEST are Lean's error-recovery placeholders after the intentionally false certificate failed. That modified file exited with status 1 and is not an accepted proof. These entries do not occur in either successful run of the unchanged original source above.
+
+RESULT: original source compiled; clean library build succeeded; nine axiom checks passed; invalid certificate rejected.
+The coefficient-four proposition, exhaustive four-billion scan and probabilistic model are not proved by this project.
+Finished log (UTC): 2026-11-24T16:38:58.424866+00:00
