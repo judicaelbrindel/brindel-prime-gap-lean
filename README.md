@@ -59,6 +59,7 @@ The proofs are contained in [`Brindel.lean`](Brindel.lean).
 All declarations listed above are in the `Brindel` namespace. The residue conditions are necessary conditions, not a claim that every allowed residue is attained.
 
 ## Certified Counterexample
+The exact computation refutes the coefficient-2 bound proposed in the [original conjecture](https://doi.org/10.5281/zenodo.24483973); the revised coefficient-4 bound remains conjectural.
 
 At **`n = 582942622`**, the original coefficient-2 bound fails:
 
